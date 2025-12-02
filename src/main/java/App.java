@@ -66,10 +66,21 @@ public class App {
         }
     }
 
-    public void editVehicle(VehicleEntity vehicle) {
-        out.println("Edit Vehicle: ");
+    public void editVehicle() {
+        listAny();
+        Scanner input = new Scanner(System.in);
+        out.println("Edit Vehicle Id: ");
+        String idStr = input.nextLine();
+        long id;
 
-        Optional<VehicleEntity> vehicleOpt = vehicleService.getVehicleById(vehicle.getId());
+        try {
+            id = Long.parseLong(idStr);
+        } catch (NumberFormatException e) {
+            out.println("Invalid input. Please enter a valid Vehicle ID.");
+            return;
+        }
+
+        Optional<VehicleEntity> vehicleOpt = vehicleService.getVehicleById(id);
 
         if (vehicleOpt.isPresent()) {
             VehicleEntity vehicleToEdit = vehicleOpt.get();
@@ -86,7 +97,7 @@ public class App {
             out.println("Vehicle "+vehicleToEdit.getId()+" edited successfully.");
 
         }else{
-            out.println("Vehicle with ID "+vehicle.getId()+" not found.");
+            out.println("Vehicle not found.");
         }
 
     }
